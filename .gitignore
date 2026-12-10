@@ -1,10 +1,15 @@
-# Entorno virtual
-venv/
+# Data files
+data/raw/*
+data/processed/*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
 .venv/
 
-# Archivos temporales de Python
-__pycache__/
-*.py[cod]
-
-# Variables de entorno (contraseñas, API keys)
+# Environment variables
 .env
+
+# Logs
+logs/*.log
