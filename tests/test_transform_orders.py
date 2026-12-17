@@ -337,20 +337,8 @@ def test_main_creates_processed_file(tmp_path, monkeypatch):
     assert processed_df["order_status"].tolist()==["delivered","canceled"]
 
     for column in orders_pipeline.date_columns:
-        print(processed_df[column].dtype)
-        #assert pd.api.types.is_datetime64_any_dtype(processed_df[column])
-
-    '''
-    1-Se crea la ruta temporal
-    2-Leer el csv con 2 pedidos
-    3-Con monkeypatch le decimos que en orders pipelines (correspondiente a transform_orders) la ruta q usa de orders_path: 
-    PROJECT_ROOT/"data"/"raw"/"olist_orders_dataset.csv" en vez de esa use la ruta temporal creada previamente
-    4-Ejecuto main (). Se hacen las tranformaciones
-    5-Creo la ruta temporal para el output
-    6-Con monkeypatch para order pipelines (correspondiente a transform orders) use la ruta temporal en processed
-    7-Ahi deposite el fichero orders_transform
-    8-Hacer la prueba assert
-    '''
+        #print(processed_df[column].dtype)
+        assert pd.api.types.is_datetime64_any_dtype(processed_df[column])
 
     
 
